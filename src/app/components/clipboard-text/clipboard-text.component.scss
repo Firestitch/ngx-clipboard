@@ -1,8 +1,12 @@
 // The icon button is ~40px tall, so leaving it in flow inflates the line box
 // and breaks the surrounding vertical rhythm. Taking it out of flow and
 // centring it against the text keeps the host exactly as tall as the text.
+// A value with no spaces (a URL, a token) has no break opportunity, so it runs
+// past its container instead of wrapping. break-word breaks inside the word
+// only when it has to, and the button still follows the end of the last line.
 :host {
   display: inline;
+  word-break: break-word;
 }
 
 // The button hangs off an inline anchor that flows after the content instead of
